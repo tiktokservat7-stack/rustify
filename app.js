@@ -32,7 +32,7 @@ const ua = String(
 ).toLowerCase();
 let os = '';
 if (/android/.test(ua)) os = 'android';
-else if (/iphone|ipad|ipod|\bios\b/.test(ua)) os = 'ios';
+else if (/iphone|ipad|ipod|\bios\b/.test(ua) || (/mac/.test(ua) && navigator.maxTouchPoints > 1)) os = 'ios';
 else if (/win/.test(ua)) os = 'windows';
 else if (/mac/.test(ua)) os = 'macos';
 else if (/linux|x11|cros/.test(ua)) os = 'linux';
