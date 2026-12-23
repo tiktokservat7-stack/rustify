@@ -257,7 +257,6 @@ h1 {
 }
 .phone img { display: block; width: 100%; border-radius: 26px; aspect-ratio: 1080 / 2320; object-fit: cover; background: #120b26; }
 .phone-hero { position: absolute; right: -6px; bottom: -52px; width: 152px; transform: rotate(4deg); }
-.phone-hero img { border-radius: 26px; }
 
 /* ---------- Sections ---------- */
 .section { padding: 78px 0; }
@@ -374,7 +373,6 @@ h2 {
 .os-head h3 { margin: 0; font-size: 20px; letter-spacing: -0.015em; }
 .os-meta { margin: 2px 0 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
 .os-head .rec { margin-left: auto; }
-.os.detected .os-head .rec { display: inline-flex; }
 
 .links { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }
 .link {
