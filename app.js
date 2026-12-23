@@ -32,8 +32,9 @@ const ua = String(
 ).toLowerCase();
 let os = '';
 if (/android/.test(ua)) os = 'android';
+else if (/iphone|ipad|ipod|\bios\b/.test(ua)) os = 'ios';
 else if (/win/.test(ua)) os = 'windows';
-else if (/mac|iphone|ipad|ipod/.test(ua)) os = 'macos';
+else if (/mac/.test(ua)) os = 'macos';
 else if (/linux|x11|cros/.test(ua)) os = 'linux';
 if (os) {
   document.querySelectorAll('.pick-card[data-os="' + os + '"], .os[data-os="' + os + '"], .apk-badge[data-os="' + os + '"]').forEach((el) => el.classList.add('detected'));

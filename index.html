@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rustify — Spotify pour PC et Android</title>
-  <meta name="description" content="Rustify est un client Spotify pour Windows, macOS, Linux et Android : interface en verre liquide, paroles synchronisées, égaliseur, file d’attente et Spotify Connect.">
+  <title>Rustify — Spotify pour PC, Android et iPhone</title>
+  <meta name="description" content="Rustify est un client Spotify pour Windows, macOS, Linux, Android et iPhone : interface en verre liquide, paroles synchronisées, égaliseur, file d’attente et Spotify Connect.">
   <meta name="theme-color" content="#0a0614">
-  <meta property="og:title" content="Rustify — Spotify pour PC et Android">
-  <meta property="og:description" content="Une interface en verre liquide pour ta musique Spotify. À télécharger sur Windows, macOS, Linux et Android.">
+  <meta property="og:title" content="Rustify — Spotify pour PC, Android et iPhone">
+  <meta property="og:description" content="Une interface en verre liquide pour ta musique Spotify. À télécharger sur Windows, macOS, Linux, Android et iPhone.">
   <meta property="og:image" content="https://tiktokservat7-stack.github.io/rustify/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -46,6 +46,7 @@
       <nav id="nav" aria-label="Navigation principale">
         <a href="#pc">PC</a>
         <a href="#android">Android</a>
+        <a href="#ios">iOS</a>
         <a href="#preview">Aperçu</a>
         <a href="#features">Fonctions</a>
         <a href="#faq">FAQ</a>
@@ -63,9 +64,9 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> Nouveau · disponible sur Android</p>
+          <p class="eyebrow"><span class="dot"></span> Nouveau · disponible sur Android et iPhone</p>
           <h1>Ta musique Spotify,<br><span class="grad">en bien plus beau.</span></h1>
-          <p class="lead">Rustify réunit Spotify dans une interface en verre liquide : paroles synchronisées, égaliseur, file d’attente et contrôle de tes appareils. Sur ordinateur et sur téléphone Android.</p>
+          <p class="lead">Rustify réunit Spotify dans une interface en verre liquide : paroles synchronisées, égaliseur, file d’attente et contrôle de tes appareils. Sur ordinateur, sur Android et sur iPhone.</p>
           <div class="cta">
             <a class="btn btn-primary btn-lg" href="#pc">
               <svg class="ic"><use href="#i-desktop"/></svg>Télécharger pour PC
@@ -78,6 +79,7 @@
             <li>Gratuit</li>
             <li>Windows · macOS · Linux</li>
             <li>Android 8 ou plus</li>
+            <li>iOS 15 ou plus</li>
             <li>Version 0.1.8</li>
           </ul>
         </div>
@@ -111,6 +113,13 @@
             <h3>Android</h3>
             <p>Application native pour téléphone, pensée pour le tactile. Fichier APK, Android 8 ou plus.</p>
             <span class="pick-link">Télécharger l’APK <svg class="ic"><use href="#i-arrow"/></svg></span>
+            <span class="rec">Recommandé pour toi</span>
+          </a>
+          <a class="pick-card" href="#ios" data-os="ios">
+            <span class="pic"><svg class="ic"><use href="#i-phone"/></svg></span>
+            <h3>iPhone et iPad</h3>
+            <p>Application native pour iOS, pensée pour le tactile. Fichier IPA, iOS 15 ou plus.</p>
+            <span class="pick-link">Installer sur iPhone <svg class="ic"><use href="#i-arrow"/></svg></span>
             <span class="rec">Recommandé pour toi</span>
           </a>
         </div>
@@ -245,6 +254,45 @@
       </div>
     </section>
 
+    <section id="ios" class="section">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Sur iPhone et iPad</p>
+          <h2>Rustify pour iOS</h2>
+          <p class="sub">La même application native, pensée pour le tactile et pour l’écran des iPhone et des iPad.</p>
+        </div>
+        <div class="android-card ios-card reveal">
+          <div class="android-copy">
+            <div class="apk-badge" data-os="ios">
+              <span class="os-ic"><svg class="ic"><use href="#i-phone"/></svg></span>
+              <div>
+                <strong>Rustify pour iOS</strong>
+                <span class="os-meta">Version 0.1.8 · 29 Mo · iOS 15 ou plus · iPhone et iPad</span>
+              </div>
+              <span class="rec">Recommandé pour toi</span>
+            </div>
+            <a class="btn btn-primary btn-lg" href="downloads/Rustify-0.1.8-ios.ipa" download>
+              <svg class="ic"><use href="#i-download"/></svg>Télécharger l’IPA
+            </a>
+            <ol class="steps">
+              <li>Télécharge le fichier IPA sur ton ordinateur.</li>
+              <li>Ouvre <strong>Sideloadly</strong> (Windows ou Mac) ou <strong>AltStore</strong>, ajoute le fichier IPA et connecte-toi avec ton identifiant Apple.</li>
+              <li>Sur l’iPhone, autorise le développeur dans Réglages, puis lance Rustify et connecte ton compte Spotify.</li>
+              <li>Avec un compte Apple gratuit, l’application reste installée 7 jours : réinstalle le même IPA pour continuer à l’utiliser.</li>
+            </ol>
+            <details class="adb">
+              <summary>Installer avec Sideloadly</summary>
+              <pre><code>1. Installe Sideloadly sur ton PC ou ton Mac.
+2. Glisse Rustify-0.1.8-ios.ipa dans la fenêtre.
+3. Entre ton identifiant Apple, puis clique sur Start.
+4. Sur l’iPhone : Réglages → Général → VPN et gestion de l’appareil → autorise le développeur.</code></pre>
+            </details>
+            <p class="fine">Rustify n’est pas sur l’App Store. L’application n’est pas signée par un compte développeur Apple payant : c’est ton identifiant Apple qui la signe au moment de l’installation. Une connexion Internet est nécessaire pour te connecter et écouter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="preview" class="section">
       <div class="wrap">
         <div class="reveal">
@@ -328,7 +376,7 @@
         <div class="faq reveal">
           <details>
             <summary>Rustify est-il gratuit ?</summary>
-            <p>Oui. Le téléchargement et l’utilisation sont gratuits, sur ordinateur comme sur Android. Il faut simplement un compte Spotify.</p>
+            <p>Oui. Le téléchargement et l’utilisation sont gratuits, sur ordinateur, sur Android et sur iPhone. Il faut simplement un compte Spotify.</p>
           </details>
           <details>
             <summary>Faut-il Spotify Premium ?</summary>
@@ -343,8 +391,12 @@
             <p>Rustify demande Android 8.0 ou plus et fonctionne sur les téléphones 32 et 64 bits. Pour vérifier ta version : ouvre les Paramètres, puis « À propos du téléphone ». Si Android refuse l’installation, télécharge à nouveau l’APK depuis cette page. S’il refuse encore, c’est que le téléphone est plus ancien qu’Android 8.0.</p>
           </details>
           <details>
-            <summary>Pourquoi l’application n’est-elle pas sur le Play Store ?</summary>
-            <p>Rustify est un projet indépendant, sans lien avec Spotify, et n’est pas distribué sur le Play Store. Le téléchargement se fait directement depuis cette page.</p>
+            <summary>Comment installer Rustify sur iPhone ?</summary>
+            <p>Rustify n’est pas sur l’App Store. Télécharge le fichier IPA sur un ordinateur, puis installe-le avec Sideloadly (Windows ou Mac) ou AltStore en te connectant avec ton identifiant Apple. C’est gratuit. Avec un compte Apple gratuit, l’application reste installée 7 jours : il suffit de la réinstaller ensuite. Sur l’iPhone, autorise le développeur dans Réglages, puis « Général », puis « VPN et gestion de l’appareil ».</p>
+          </details>
+          <details>
+            <summary>Pourquoi l’application n’est-elle pas sur le Play Store ou l’App Store ?</summary>
+            <p>Rustify est un projet indépendant, sans lien avec Spotify, et n’est distribué ni sur le Play Store ni sur l’App Store. Le téléchargement se fait directement depuis cette page : un APK pour Android, un IPA pour iPhone.</p>
           </details>
           <details>
             <summary>Windows ou macOS affichent un avertissement, est-ce normal ?</summary>
@@ -352,7 +404,7 @@
           </details>
           <details>
             <summary>Comment se passent les mises à jour ?</summary>
-            <p>Sur ordinateur, Rustify vérifie tout seul s’il existe une version plus récente. Sur Android, il suffit d’installer le nouvel APK depuis cette page.</p>
+            <p>Sur ordinateur, Rustify vérifie tout seul s’il existe une version plus récente. Sur Android, il suffit d’installer le nouvel APK depuis cette page. Sur iPhone, télécharge le nouvel IPA et installe-le avec Sideloadly ou AltStore, par-dessus l’ancienne version.</p>
           </details>
           <details>
             <summary>Rustify est-il lié à Spotify ?</summary>
@@ -370,12 +422,13 @@
           <img src="assets/logo-256.png" width="34" height="34" alt="">
           <span>Rustify</span>
         </a>
-        <p>Client Spotify non officiel, pour ordinateur et téléphone Android.</p>
+        <p>Client Spotify non officiel, pour ordinateur, Android et iPhone.</p>
       </div>
       <nav class="foot-links" aria-label="Liens du pied de page">
         <a href="#download">Télécharger</a>
         <a href="#pc">PC</a>
         <a href="#android">Android</a>
+        <a href="#ios">iOS</a>
         <a href="#preview">Aperçu</a>
         <a href="#faq">FAQ</a>
       </nav>

@@ -278,7 +278,7 @@ h2 {
 .sub { margin: 0 0 34px; max-width: 64ch; color: var(--muted); font-size: 17px; line-height: 1.58; }
 
 /* Pick cards */
-.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .pick-card {
   position: relative;
   display: flex;
@@ -438,7 +438,7 @@ h2 {
 .note .ic { width: 20px; height: 20px; margin-top: 1px; color: #c9b3ff; }
 .note strong { color: #e8deff; font-weight: 600; }
 
-/* ---------- Android ---------- */
+/* ---------- Mobile (Android, iOS) ---------- */
 .android-card {
   position: relative;
   display: grid;
@@ -464,6 +464,8 @@ h2 {
 .adb pre { margin: 0; border: 0; border-radius: 0 0 14px 14px; background: rgba(0, 0, 0, 0.25); }
 .fine { margin: 16px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.58; }
 
+.ios-card { grid-template-columns: 1fr; }
+.ios-card .android-copy { max-width: 760px; }
 .android-phones { display: flex; align-items: center; justify-content: center; gap: 20px; }
 .android-phones .phone { width: 196px; }
 .android-phones .phone-back { width: 168px; transform: translateY(20px) rotate(-4deg); opacity: 0.94; }
@@ -592,6 +594,7 @@ h2 {
   .desk-shot { transform: none; }
   .android-card { grid-template-columns: 1fr; gap: 30px; padding: 28px; }
   .android-phones { order: -1; }
+  .pick { grid-template-columns: 1fr; }
   .grid3 { grid-template-columns: 1fr 1fr; }
 }
 
