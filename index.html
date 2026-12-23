@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rustify — Spotify pour PC et Android</title>
+  <meta name="description" content="Rustify est un client Spotify pour Windows, macOS, Linux et Android : interface en verre liquide, paroles synchronisées, égaliseur, file d’attente et Spotify Connect.">
+  <meta name="theme-color" content="#0a0614">
+  <meta property="og:title" content="Rustify — Spotify pour PC et Android">
+  <meta property="og:description" content="Une interface en verre liquide pour ta musique Spotify. À télécharger sur Windows, macOS, Linux et Android.">
+  <meta property="og:image" content="assets/shot-home.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" width="0" height="0">
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 20h7M12 16.5V20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 5.2h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.6 10.6 4.5v6.8H3V5.6Zm8.6-1.3L21 3v8.3h-9.4V4.3ZM3 12.3h7.6v6.8L3 18.1v-5.8Zm8.6 0H21V21l-9.4-1.3v-7.4Z" fill="currentColor"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 18.5h20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m7 9.5 3.2 2.8L7 15m6-1h4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path d="M5 10.5a7 7 0 0 1 14 0v3.2a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3.2Z" fill="currentColor"/><path d="m7.2 5.2-1.4-2M16.8 5.2l1.4-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.3" cy="10.2" r="1" fill="#0a0614"/><circle cx="14.7" cy="10.2" r="1" fill="#0a0614"/><path d="M8.5 17.5v4M15.5 17.5v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5v11m0 0 4.2-4.2M12 14.5 7.8 10.3M4.5 17.5v1.2a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m0 0-5-5m5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.2M12 7.6v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8 14 9l6.2 2L14 13l-2 6.2L10 13l-6.2-2L10 9l2-6.2Z" fill="currentColor"/></symbol>
+    <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M5 6.5h14M5 11h14M5 15.5h9M5 20h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-eq" viewBox="0 0 24 24"><path d="M6 20V4m6 16V4m6 16V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="9" r="2" fill="currentColor"/><circle cx="12" cy="15" r="2" fill="currentColor"/><circle cx="18" cy="8" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-queue" viewBox="0 0 24 24"><path d="M4 6.5h12M4 11.5h12M4 16.5h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M17.5 10.5v6.2a2.3 2.3 0 1 1-2-2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cast" viewBox="0 0 24 24"><path d="M3.5 18.5h.01M3.5 14.5a4 4 0 0 1 4 4M3.5 10.5a8 8 0 0 1 8 8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M3.5 6.5v-1a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17v-17Z" fill="currentColor"/></symbol>
+  </svg>
+
+  <a class="skip" href="#download">Aller au téléchargement</a>
+
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Rustify, retour en haut">
+        <img src="assets/logo-256.png" width="34" height="34" alt="">
+        <span>Rustify</span>
+      </a>
+      <nav id="nav" aria-label="Navigation principale">
+        <a href="#pc">PC</a>
+        <a href="#android">Android</a>
+        <a href="#preview">Aperçu</a>
+        <a href="#features">Fonctions</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-sm btn-primary nav-cta" href="#download">
+          <svg class="ic"><use href="#i-download"/></svg>Télécharger
+        </a>
+      </nav>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Nouveau · disponible sur Android</p>
+          <h1>Ta musique Spotify,<br><span class="grad">en bien plus beau.</span></h1>
+          <p class="lead">Rustify réunit Spotify dans une interface en verre liquide : paroles synchronisées, égaliseur, file d’attente et contrôle de tes appareils. Sur ordinateur et sur téléphone Android.</p>
+          <div class="cta">
+            <a class="btn btn-primary btn-lg" href="#pc">
+              <svg class="ic"><use href="#i-desktop"/></svg>Télécharger pour PC
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#android">
+              <svg class="ic"><use href="#i-android"/></svg>Installer sur Android
+            </a>
+          </div>
+          <ul class="facts">
+            <li>Gratuit</li>
+            <li>Windows · macOS · Linux</li>
+            <li>Android 8 ou plus</li>
+            <li>Version 0.1.8</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <figure class="desk-shot">
+            <img src="assets/shot-home.webp" width="1340" height="844" alt="Page d’accueil de Rustify sur ordinateur" fetchpriority="high">
+          </figure>
+          <figure class="phone phone-hero">
+            <img src="assets/phone-home.webp" width="540" height="1160" alt="Rustify sur Android" fetchpriority="high">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Téléchargement</p>
+          <h2>Installe Rustify en une minute</h2>
+          <p class="sub">Choisis ton appareil. Tout est gratuit, sans compte à créer sur ce site.</p>
+        </div>
+        <div class="pick reveal">
+          <a class="pick-card" href="#pc" data-os="desktop">
+            <span class="pic"><svg class="ic"><use href="#i-desktop"/></svg></span>
+            <h3>Ordinateur</h3>
+            <p>Windows, macOS et Linux. Installeur classique ou version portable, au choix.</p>
+            <span class="pick-link">Voir les téléchargements <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="pick-card" href="#android" data-os="android">
+            <span class="pic"><svg class="ic"><use href="#i-android"/></svg></span>
+            <h3>Android</h3>
+            <p>Application native pour téléphone, pensée pour le tactile. Fichier APK, Android 8 ou plus.</p>
+            <span class="pick-link">Télécharger l’APK <svg class="ic"><use href="#i-arrow"/></svg></span>
+            <span class="rec">Recommandé pour toi</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pc" class="section">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Sur ordinateur</p>
+          <h2>Rustify pour PC</h2>
+          <p class="sub">Télécharge la version de ton système. Au premier lancement, connecte ton compte Spotify dans le navigateur.</p>
+        </div>
+        <div class="grid3 reveal">
+          <article class="card os" data-os="windows">
+            <div class="os-head">
+              <span class="os-ic"><svg class="ic"><use href="#i-windows"/></svg></span>
+              <div>
+                <h3>Windows</h3>
+                <p class="os-meta">Windows 10 et 11 · 64 bits</p>
+              </div>
+              <span class="rec">Recommandé pour toi</span>
+            </div>
+            <a class="btn btn-primary btn-block" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/Rustify-0.1.8-windows-x86_64-Setup.exe" rel="noopener">
+              <svg class="ic"><use href="#i-download"/></svg>Télécharger l’installateur<span class="sz">34 Mo</span>
+            </a>
+            <div class="links">
+              <a class="link" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/Rustify-0.1.8-windows-x86_64.exe" rel="noopener">Version portable (.exe)<span>34 Mo</span></a>
+            </div>
+            <ol class="steps">
+              <li>Lance le fichier téléchargé.</li>
+              <li>Ouvre Rustify depuis le menu Démarrer.</li>
+              <li>Connecte ton compte Spotify dans le navigateur.</li>
+            </ol>
+          </article>
+
+          <article class="card os" data-os="macos">
+            <div class="os-head">
+              <span class="os-ic"><svg class="ic"><use href="#i-laptop"/></svg></span>
+              <div>
+                <h3>macOS</h3>
+                <p class="os-meta">macOS 12 ou plus · Apple Silicon et Intel</p>
+              </div>
+              <span class="rec">Recommandé pour toi</span>
+            </div>
+            <a class="btn btn-primary btn-block" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/Rustify-0.1.8-macos-universal.dmg" rel="noopener">
+              <svg class="ic"><use href="#i-download"/></svg>Télécharger le DMG<span class="sz">77 Mo</span>
+            </a>
+            <div class="links">
+              <a class="link" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/Rustify-0.1.8-macos-universal.zip" rel="noopener">Archive ZIP<span>73 Mo</span></a>
+            </div>
+            <ol class="steps">
+              <li>Ouvre le fichier DMG, puis glisse Rustify dans Applications.</li>
+              <li>Fais un clic droit sur Rustify, puis « Ouvrir ».</li>
+              <li>Connecte ton compte Spotify dans le navigateur.</li>
+            </ol>
+          </article>
+
+          <article class="card os" data-os="linux">
+            <div class="os-head">
+              <span class="os-ic"><svg class="ic"><use href="#i-terminal"/></svg></span>
+              <div>
+                <h3>Linux</h3>
+                <p class="os-meta">x86_64 · AppImage, DEB, RPM, PKG, tar.gz</p>
+              </div>
+              <span class="rec">Recommandé pour toi</span>
+            </div>
+            <a class="btn btn-primary btn-block" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/Rustify-0.1.8-x86_64.AppImage" rel="noopener">
+              <svg class="ic"><use href="#i-download"/></svg>Télécharger l’AppImage<span class="sz">38 Mo</span>
+            </a>
+            <div class="links">
+              <a class="link" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/rustify_0.1.8_amd64.deb" rel="noopener">Ubuntu / Debian · DEB<span>35 Mo</span></a>
+              <a class="link" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/rustify-0.1.8-1.x86_64.rpm" rel="noopener">Fedora · RPM<span>38 Mo</span></a>
+              <a class="link" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/rustify-0.1.8-1-x86_64.pkg.tar.zst" rel="noopener">Arch / Manjaro · PKG<span>37 Mo</span></a>
+              <a class="link" href="https://github.com/Davidonchik/rustify/releases/download/v0.1.8/rustify-0.1.8-linux-x86_64.tar.gz" rel="noopener">Autre distribution · tar.gz<span>38 Mo</span></a>
+            </div>
+            <ol class="steps">
+              <li>Rends l’AppImage exécutable, puis lance-le.</li>
+            </ol>
+            <pre class="cmd"><code>chmod +x Rustify-0.1.8-x86_64.AppImage
+./Rustify-0.1.8-x86_64.AppImage</code></pre>
+          </article>
+        </div>
+        <p class="note reveal">
+          <svg class="ic"><use href="#i-info"/></svg>
+          <span><strong>Un avertissement au premier lancement ?</strong> L’application n’est pas signée par un certificat payant. Sur Windows, clique sur « Informations complémentaires » puis « Exécuter quand même ». Sur macOS, fais un clic droit sur l’application puis « Ouvrir ».</span>
+        </p>
+      </div>
+    </section>
+
+    <section id="android" class="section">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Sur téléphone</p>
+          <h2>Rustify pour Android</h2>
+          <p class="sub">Une application native, pensée pour le tactile : barre de lecture compacte, lecteur plein écran, défilement au doigt et bouton Retour naturel.</p>
+        </div>
+        <div class="android-card reveal">
+          <div class="android-copy">
+            <div class="apk-badge" data-os="android">
+              <span class="os-ic"><svg class="ic"><use href="#i-android"/></svg></span>
+              <div>
+                <strong>Rustify pour Android</strong>
+                <span class="os-meta">Version 0.1.8 · 20 Mo · Android 8 ou plus · arm64</span>
+              </div>
+              <span class="rec">Recommandé pour toi</span>
+            </div>
+            <a class="btn btn-primary btn-lg" href="downloads/Rustify-0.1.8-android-arm64.apk" download>
+              <svg class="ic"><use href="#i-download"/></svg>Télécharger l’APK
+            </a>
+            <ol class="steps">
+              <li>Télécharge le fichier APK sur ton téléphone.</li>
+              <li>Ouvre-le, puis autorise l’installation d’applications inconnues si Android le demande.</li>
+              <li>Lance Rustify et connecte ton compte Spotify.</li>
+              <li>Pour mettre à jour, installe simplement le nouvel APK.</li>
+            </ol>
+            <details class="adb">
+              <summary>Installer avec un câble (ADB)</summary>
+              <pre><code>adb install Rustify-0.1.8-android-arm64.apk</code></pre>
+            </details>
+            <p class="fine">Rustify n’est pas sur le Play Store : le téléchargement se fait directement depuis cette page. Une connexion Internet est nécessaire pour te connecter et écouter.</p>
+          </div>
+          <div class="android-phones">
+            <figure class="phone phone-back">
+              <img src="assets/phone-queue.webp" width="540" height="1160" alt="File d’attente sur Android" loading="lazy">
+            </figure>
+            <figure class="phone phone-main">
+              <img src="assets/phone-home.webp" width="540" height="1160" alt="Accueil de Rustify sur Android avec la barre de lecture" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Aperçu</p>
+          <h2>Un aperçu de l’interface</h2>
+          <p class="sub">Clique sur une image pour l’agrandir.</p>
+        </div>
+        <div class="shots-desk reveal">
+          <button class="shot wide" type="button" data-caption="Accueil sur ordinateur">
+            <img src="assets/shot-home.webp" width="1340" height="844" alt="Page d’accueil de Rustify sur ordinateur" loading="lazy">
+          </button>
+          <button class="shot" type="button" data-caption="Égaliseur 10 bandes">
+            <img src="assets/shot-equalizer.webp" width="1340" height="844" alt="Égaliseur 10 bandes de Rustify" loading="lazy">
+          </button>
+          <button class="shot" type="button" data-caption="Page artiste">
+            <img src="assets/shot-artist.webp" width="1340" height="844" alt="Page artiste dans Rustify" loading="lazy">
+          </button>
+        </div>
+        <div class="shots-phone reveal">
+          <button class="shot" type="button" data-caption="Accueil et lecture sur Android">
+            <img src="assets/phone-home.webp" width="540" height="1160" alt="Accueil de Rustify sur Android" loading="lazy">
+          </button>
+          <button class="shot" type="button" data-caption="Lecture en cours sur Android">
+            <img src="assets/phone-now.webp" width="540" height="1160" alt="Lecture en cours sur Android" loading="lazy">
+          </button>
+          <button class="shot" type="button" data-caption="File d’attente sur Android">
+            <img src="assets/phone-queue.webp" width="540" height="1160" alt="File d’attente sur Android" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">Fonctions</p>
+          <h2>Tout ce qu’il faut pour écouter</h2>
+          <p class="sub">Rustify reprend l’essentiel de Spotify et y ajoute une interface soignée.</p>
+        </div>
+        <div class="grid3 reveal">
+          <article class="card feat">
+            <span class="fi"><svg class="ic"><use href="#i-spark"/></svg></span>
+            <h3>Verre liquide</h3>
+            <p>Des panneaux translucides, des couleurs qui suivent la pochette et des transitions douces.</p>
+          </article>
+          <article class="card feat">
+            <span class="fi"><svg class="ic"><use href="#i-lyrics"/></svg></span>
+            <h3>Paroles synchronisées</h3>
+            <p>Les paroles défilent avec la musique, en plein écran ou dans le lecteur.</p>
+          </article>
+          <article class="card feat">
+            <span class="fi"><svg class="ic"><use href="#i-eq"/></svg></span>
+            <h3>Égaliseur 10 bandes</h3>
+            <p>Règle le son à ta façon, avec des préréglages et un mode spectre animé.</p>
+          </article>
+          <article class="card feat">
+            <span class="fi"><svg class="ic"><use href="#i-queue"/></svg></span>
+            <h3>File d’attente</h3>
+            <p>Vois ce qui arrive, réordonne les titres et retrouve ton historique d’écoute.</p>
+          </article>
+          <article class="card feat">
+            <span class="fi"><svg class="ic"><use href="#i-cast"/></svg></span>
+            <h3>Spotify Connect</h3>
+            <p>Pilote la lecture sur tes enceintes, ta TV et tes autres appareils Spotify.</p>
+          </article>
+          <article class="card feat">
+            <span class="fi"><svg class="ic"><use href="#i-theme"/></svg></span>
+            <h3>Clair et sombre</h3>
+            <p>Deux thèmes, la réduction des animations et une interface fluide sur PC comme sur mobile.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="kicker">FAQ</p>
+          <h2>Questions fréquentes</h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Rustify est-il gratuit ?</summary>
+            <p>Oui. Le téléchargement et l’utilisation sont gratuits, sur ordinateur comme sur Android. Il faut simplement un compte Spotify.</p>
+          </details>
+          <details>
+            <summary>Faut-il Spotify Premium ?</summary>
+            <p>Un compte Spotify gratuit suffit pour la plupart des titres. Certains contenus, comme les audiolivres, et certaines options, comme le DJ, demandent un compte Premium.</p>
+          </details>
+          <details>
+            <summary>Comment installer Rustify sur Android ?</summary>
+            <p>Télécharge l’APK sur cette page, ouvre le fichier, puis autorise l’installation depuis cette source si Android le demande. L’application s’installe comme n’importe quelle autre application. Pour une mise à jour, télécharge le nouvel APK et installe-le par-dessus.</p>
+          </details>
+          <details>
+            <summary>Pourquoi l’application n’est-elle pas sur le Play Store ?</summary>
+            <p>Rustify est un projet indépendant, sans lien avec Spotify, et n’est pas distribué sur le Play Store. Le téléchargement se fait directement depuis cette page.</p>
+          </details>
+          <details>
+            <summary>Windows ou macOS affichent un avertissement, est-ce normal ?</summary>
+            <p>Oui. L’application n’est pas signée par un certificat payant, donc le système demande une confirmation au premier lancement. Sur Windows, clique sur « Informations complémentaires » puis « Exécuter quand même ». Sur macOS, fais un clic droit sur Rustify puis « Ouvrir ».</p>
+          </details>
+          <details>
+            <summary>Comment se passent les mises à jour ?</summary>
+            <p>Sur ordinateur, Rustify vérifie tout seul s’il existe une version plus récente. Sur Android, il suffit d’installer le nouvel APK depuis cette page.</p>
+          </details>
+          <details>
+            <summary>Rustify est-il lié à Spotify ?</summary>
+            <p>Non. Rustify est un projet indépendant. Spotify est une marque de Spotify AB.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Rustify, retour en haut">
+          <img src="assets/logo-256.png" width="34" height="34" alt="">
+          <span>Rustify</span>
+        </a>
+        <p>Client Spotify non officiel, pour ordinateur et téléphone Android.</p>
+      </div>
+      <nav class="foot-links" aria-label="Liens du pied de page">
+        <a href="#download">Télécharger</a>
+        <a href="#pc">PC</a>
+        <a href="#android">Android</a>
+        <a href="#preview">Aperçu</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <div class="wrap foot-base">
+      <p>© 2026 Rustify. Spotify est une marque de Spotify AB. Rustify n’est pas affilié à Spotify.</p>
+      <p>Version 0.1.8</p>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Image agrandie">
+    <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+    <figure>
+      <img src="assets/shot-home.webp" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
